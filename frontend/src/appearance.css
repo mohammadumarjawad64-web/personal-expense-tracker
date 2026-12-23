@@ -211,6 +211,8 @@ form input, form select, .month-control input {
 :root[data-theme="dark"] .travel { background: #493b25; color: #f3ce8e; }
 :root[data-theme="dark"] .bills { background: #49332e; color: #f4b49e; }
 :root[data-theme="dark"] .other { background: #303c50; color: #bbceed; }
+:root[data-theme="dark"] .salary { background: #214733; color: #a3e5b8; }
+:root[data-theme="dark"] .freelance { background: #293c56; color: #b8d5ff; }
 :root[data-theme="dark"] .notice:not(.error) { background: #214733; color: #b5ebc6; }
 :root[data-theme="dark"] .field-error { color: #ffaba2; }
 

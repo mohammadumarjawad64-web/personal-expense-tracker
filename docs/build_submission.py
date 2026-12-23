@@ -106,7 +106,12 @@ if (evidence / 'dark-appearance.png').exists():
     story.append(p('Dark Ocean appearance settings on the live dashboard.', caption))
     story.append(p('Theme and accent preferences are saved in the current browser. Reduced-motion preferences disable decorative animations.'))
 
-if (evidence / 'live-monthly-controls.png').exists():
+if (evidence / 'reports.jpg').exists():
+    next_page()
+    section('Monthly reports and CSV', 'Open Reports to choose a month and review its income, expenses, balance and spending by category. Export CSV downloads the selected month.')
+    story.append(picture('reports.jpg', width, 4.3 * inch))
+    story.append(p('Monthly report in the current dashboard with sample data.', caption))
+elif (evidence / 'live-monthly-controls.png').exists():
     next_page()
     section('Monthly reports and CSV', 'Open Reports and choose a month to see its income, expenses, balance and spending by category. Export CSV downloads the selected month as a spreadsheet-friendly file.')
     story.append(picture('live-monthly-controls.png', width, 2.5 * inch))
@@ -118,6 +123,13 @@ section('Adding records and validation', 'The entry form collects transaction de
 pair([('add.jpg','Add transaction form'), ('validation.jpg','Validation feedback')])
 story.append(Spacer(1, 12))
 story.append(p('A valid submission creates a record through POST /api/expenses. The API also validates the request and returns 400 for invalid data.'))
+
+if (evidence / 'saving.jpg').exists():
+    next_page()
+    section('Income categories and saving', 'Choose Income to see Salary, Freelance and Other. Expense uses Food, Travel, Bills and Other.')
+    story.append(picture('saving.jpg', width, 4.2 * inch))
+    story.append(p('Sample test with a delayed save after pressing Escape.', caption))
+    story.append(p('During the test, Escape kept the dialog open while saving. The dialog closed when the save completed, and the transaction list stayed visible during refresh.'))
 
 next_page()
 section('Editing and deleting', 'Existing records can be opened for editing. Deletion asks for confirmation before removing the selected record.')

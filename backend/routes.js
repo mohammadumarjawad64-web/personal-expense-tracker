@@ -1,10 +1,10 @@
 import express from 'express';
 import cors from 'cors';
-import { categories, validateRecord } from './validation.js';
+import { categories, expenseCategories, validateRecord } from './validation.js';
 
 export function summarize(records) {
   let income = 0, expense = 0;
-  const byCategory = Object.fromEntries(categories.map(category => [category, 0]));
+  const byCategory = Object.fromEntries(expenseCategories.map(category => [category, 0]));
   for (const record of records) {
     const cents = Math.round(record.amount * 100);
     if (record.type === 'Income') income += cents;

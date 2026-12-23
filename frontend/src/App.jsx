@@ -21,7 +21,7 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [showGuide, setShowGuide] = useState(false);
   const refresh = useCallback(async () => {
-    setLoading(true); setError('');
+    setError('');
     try {
       const [items, totals] = await Promise.all([expenseApi.list(), expenseApi.summary()]);
       setRecords(items); setSummary(totals);
@@ -79,7 +79,7 @@ export default function App() {
         <div className="dialog-heading"><div><div className="eyebrow">QUICK GUIDE</div><h2>How to use the tracker</h2></div>
           <button className="icon-button" onClick={() => setShowGuide(false)} aria-label="Close guide"><Icon name="close"/></button></div>
         <ol className="guide-steps">
-          <li><strong>Add a transaction</strong><span>Enter a title, amount and date. Choose a category and select Income or Expense, then save.</span></li>
+          <li><strong>Add a transaction</strong><span>Enter a title, amount and date. Select Income or Expense, choose a category and save.</span></li>
           <li><strong>Check your totals</strong><span>The three cards show income, expenses and your balance automatically.</span></li>
           <li><strong>Find a transaction</strong><span>Go to Transactions and choose a category from the filter.</span></li>
           <li><strong>Edit or delete</strong><span>Use the pencil to edit a row or the bin to delete it. You will be asked to confirm deletion.</span></li>

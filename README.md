@@ -82,7 +82,7 @@ POST and PUT use the same JSON body
 }
 ```
 
-Categories are Food, Travel, Bills and Other. Type is Income or Expense. Amount must be positive and have at most two decimal places. Dates use YYYY-MM-DD. The dashboard displays amounts in PKR. Balance is total income minus total expense.
+Expense categories are Food, Travel, Bills and Other. Income categories are Salary, Freelance and Other. Older income records using Food, Travel or Bills remain editable. Choose the type first to see its categories. Amount must be positive and have at most two decimal places. Dates use YYYY-MM-DD. The dashboard displays amounts in PKR. Balance is total income minus total expense.
 
 ## Deploy
 

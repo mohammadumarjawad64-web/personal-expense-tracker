@@ -168,6 +168,8 @@ td { color: var(--muted); }
 .bills { background: #fbe9e3; color: #a15543; }
 .badge.expense { background: #fde8e6; color: #ad3836; }
 .other { background: #e9edf6; color: #536887; }
+.salary { background: #e4f2e7; color: #367354; }
+.freelance { background: #e5edf9; color: #405f92; }
 .badge { padding: 4px 9px; border-radius: 20px; font-weight: 650; font-size: 11px; }
 .icon-button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; color: #607267; background: white; }
 .delete-button:hover { color: #a2463e; background: #fbe9e3; }

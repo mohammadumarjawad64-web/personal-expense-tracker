@@ -64,3 +64,25 @@ test('unexpected storage errors return JSON 500', async () => {
     assert.equal(typeof result.data.message, 'string');
   } finally { await api.close(); }
 });
+
+test('income categories are accepted and can be filtered', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'expense-categories-'));
+  const store = await createStore({ file: join(folder, 'records.json') });
+  const api = await start(store);
+  try {
+    for (const category of ['Salary', 'Freelance']) {
+      const result = await api.call('/api/expenses', 'POST', { ...sample, type: 'Income', category });
+      assert.equal(result.status, 201);
+      assert.equal((await api.call('/api/expenses?category=' + category)).data.length, 1);
+    }
+    assert.equal((await api.call('/api/expenses', 'POST', { ...sample, category: 'Salary' })).status, 400);
+    assert.equal((await api.call('/api/expenses', 'POST', { ...sample, type: 'Income', category: 'Food' })).status, 201);
+    const summary = (await api.call('/api/summary')).data;
+    assert.equal(summary.income, 3751.5);
+    assert.equal(summary.expense, 0);
+    assert.equal(summary.byCategory.Food, 0);
+  } finally {
+    await api.close(); await store.close();
+    await rm(folder, { recursive: true, force: true });
+  }
+});

@@ -20,6 +20,8 @@ const paths = {
   food: <><path d="M5 3v7a3 3 0 0 0 6 0V3M8 3v18m11 0V3c-4 3-5 8-5 12h5"/></>,
   travel: <><path d="m3 13 7-2 5-8 2 1-3 8 6 3v2l-8-1-4 5-2-1 2-5-5-1z"/></>,
   bills: <><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/></>,
+  salary: <><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2M3 11h18m-11 0v3h4v-3"/></>,
+  freelance: <><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-4-11 2 2-2 2m5 0h3"/></>,
   other: <><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></>,
   user: <><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>
 };

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icons';
+import { categories, categoriesForType, expenseCategories } from './categories';
 
-export const categories = ['Food', 'Travel', 'Bills', 'Other'];
+export { categories };
 export const money = value => new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', maximumFractionDigits: 2 }).format(value || 0);
 export function localDate() {
   const now = new Date();
@@ -40,7 +41,7 @@ export function SummaryCards({ summary }) {
 export function Insights({ summary, onFilter }) {
   const colors = ['#398571', '#e0aa62', '#dc8074', '#8c9bb0'];
   let position = 0;
-  const slices = categories.map((category, index) => {
+  const slices = expenseCategories.map((category, index) => {
     const start = position;
     position += summary.expense ? summary.byCategory[category] / summary.expense * 100 : 0;
     return colors[index] + ' ' + start + '% ' + position + '%';
@@ -53,7 +54,7 @@ export function Insights({ summary, onFilter }) {
         <div className="donut" style={{ background: summary.expense ? 'conic-gradient(' + slices.join(',') + ')' : '#e8eeea' }}>
           <div className="donut-inner"><small>Expenses</small><strong>{money(summary.expense)}</strong></div>
         </div>
-        <div className="legend">{categories.map((category, index) => <button key={category} onClick={() => onFilter(category)} title={'Filter by ' + category}>
+        <div className="legend">{expenseCategories.map((category, index) => <button key={category} onClick={() => onFilter(category)} title={'Filter by ' + category}>
           <i style={{ background: colors[index] }}/><span>{category}</span><strong>{money(summary.byCategory[category])}</strong>
         </button>)}</div>
       </div>
@@ -97,14 +98,22 @@ export function TransactionList({ records, filter, onFilter, onEdit, onDelete, o
 export function Modal({ children, onClose, title }) {
   const ref = useRef(null);
   useEffect(() => { const dialog = ref.current; dialog.showModal(); return () => dialog.close(); }, []);
-  return <dialog ref={ref} onCancel={onClose} aria-label={title}>{children}</dialog>;
+  return <dialog ref={ref} onCancel={event => { event.preventDefault(); onClose(); }} aria-label={title}>{children}</dialog>;
 }
 
 export function RecordForm({ record, onClose, onSave, busy }) {
   const [form, setForm] = useState(record || { title: '', amount: '', date: localDate(), category: 'Food', type: 'Expense' });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
-  function change(event) { const { name, value } = event.target; setForm(old => ({ ...old, [name]: value })); setErrors(old => ({ ...old, [name]: '' })); }
+  function change(event) {
+    const { name, value } = event.target;
+    setForm(old => {
+      if (name !== 'type') return { ...old, [name]: value };
+      const options = categoriesForType(value, record);
+      return { ...old, type: value, category: options.includes(old.category) ? old.category : options[0] };
+    });
+    setErrors(old => ({ ...old, [name]: '' }));
+  }
   async function submit(event) {
     event.preventDefault();
     const next = {};
@@ -120,18 +129,18 @@ export function RecordForm({ record, onClose, onSave, busy }) {
   return <Modal onClose={onClose} title={record ? 'Edit transaction' : 'Add transaction'}>
     <form onSubmit={submit} noValidate>
       <div className="dialog-heading"><div><div className="eyebrow">TRANSACTION</div><h2>{record ? 'Edit transaction' : 'Add transaction'}</h2></div>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Close"><Icon name="close"/></button></div>
+        <button type="button" className="icon-button" onClick={onClose} disabled={busy} aria-label="Close"><Icon name="close"/></button></div>
       {field('title', 'Title', <input name="title" value={form.title} onChange={change} maxLength="100" placeholder="e.g. Grocery shopping"/>)}
       <div className="form-grid">
         {field('amount', 'Amount (PKR)', <input name="amount" type="number" step="0.01" min="0.01" value={form.amount} onChange={change} placeholder="0.00"/>)}
         {field('date', 'Date', <input name="date" type="date" value={form.date} onChange={change}/>)}
       </div>
       <div className="form-grid">
-        {field('category', 'Category', <select name="category" value={form.category} onChange={change}>{categories.map(category => <option key={category}>{category}</option>)}</select>)}
         {field('type', 'Type', <select name="type" value={form.type} onChange={change}><option>Expense</option><option>Income</option></select>)}
+        {field('category', 'Category', <select name="category" value={form.category} onChange={change}>{categoriesForType(form.type, record).map(category => <option key={category}>{category}</option>)}</select>)}
       </div>
       {serverError && <p className="field-error" role="alert">{serverError}</p>}
-      <div className="dialog-actions"><button type="button" className="secondary" onClick={onClose}>Cancel</button>
+      <div className="dialog-actions"><button type="button" className="secondary" onClick={onClose} disabled={busy}>Cancel</button>
         <button className="primary" disabled={busy}>{busy ? 'Saving...' : 'Save transaction'}</button></div>
     </form>
   </Modal>;
