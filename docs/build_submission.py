@@ -93,6 +93,12 @@ if (evidence / 'live-dashboard.png').exists():
     story.append(picture('live-dashboard.png', width, 5.4 * inch))
     story.append(p('Live dashboard after refresh.', caption))
 
+if (evidence / 'live-guide.png').exists():
+    next_page()
+    section('Beginner guide', 'The How to use button opens a short guide for adding records, checking totals, filtering and editing or deleting a transaction.')
+    story.append(picture('live-guide.png', width, 5.4 * inch))
+    story.append(p('The guide on the live dashboard.', caption))
+
 next_page()
 section('Adding records and validation', 'The entry form collects transaction details. Invalid values are rejected so the user can correct them before saving.')
 pair([('add.jpg','Add transaction form'), ('validation.jpg','Validation feedback')])
