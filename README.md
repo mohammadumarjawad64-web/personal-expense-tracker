@@ -22,7 +22,8 @@ frontend/
     api.js           Calls to the backend
     styles.css       Responsive design
 backend/
-  app.js             Express routes and summaries
+  app.js             Vercel entry point
+  routes.js          Express routes and summaries
   server.js          Starts the API
   validation.js      Checks transaction fields
   store.js           MongoDB and local development storage

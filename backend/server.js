@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { pathToFileURL } from 'node:url';
-import { createApp } from './app.js';
+import { createApp } from './routes.js';
 import { createStore } from './store.js';
 
 export { createApp };

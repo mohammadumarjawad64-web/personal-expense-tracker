@@ -1,0 +1,6 @@
+{
+  "app": "https://personal-expense-tracker-vert-pi.vercel.app",
+  "api": "https://personal-expense-api-rosy.vercel.app",
+  "github": "https://github.com/mohammadumarjawad64-web/personal-expense-tracker",
+  "databaseStatus": "Cloud database connection pending. Local tests and screenshots use the local development store."
+}

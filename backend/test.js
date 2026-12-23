@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createApp } from './app.js';
+import { createApp } from './routes.js';
 import { createStore } from './store.js';
 
 const sample = { title: 'Groceries', amount: 1250.5, category: 'Food', date: '2026-12-20', type: 'Expense' };

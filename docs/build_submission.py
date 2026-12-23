@@ -76,6 +76,8 @@ story.append(p('Project links', sub))
 link_line('Live app', links.get('app'))
 link_line('Live API', links.get('api'))
 link_line('GitHub', links.get('github'))
+if links.get('databaseStatus'):
+    story.append(p(escape(links['databaseStatus']), small))
 story.append(Spacer(1, 0.2 * inch))
 story.append(p('This dashboard records income and expenses, calculates balances and helps users review spending by category. Screenshots in this report show the tested application with sample data.', small))
 
