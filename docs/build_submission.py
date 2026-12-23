@@ -85,19 +85,13 @@ next_page()
 section('Dashboard and summaries', 'The cards show total income, total expenses and the balance. The transaction list and spending breakdown update when records change.')
 story.append(picture('dashboard.jpg', width, 5.9 * inch))
 story.append(p('Dashboard with sample transactions in the local test environment.', caption))
-story.append(p('Each record contains a title, amount, category, date and type. Categories are Food, Travel, Bills and Other. Types are Income and Expense. Amounts are displayed in PKR.'))
+story.append(p('Each record contains a title, amount, category, date and type. Expense categories are Food, Travel, Bills and Other. Income categories are Salary, Freelance and Other. Amounts are displayed in PKR.'))
 
-if (evidence / 'live-dashboard.png').exists():
-    next_page()
-    section('Live dashboard verification', 'A test expense was added through the deployed dashboard. It remained visible after the page was refreshed.')
-    story.append(picture('live-dashboard.png', width, 5.4 * inch))
-    story.append(p('Live dashboard after refresh.', caption))
-
-if (evidence / 'live-guide.png').exists():
+if (evidence / 'guide.jpg').exists():
     next_page()
     section('Beginner guide', 'The How to use button opens a short guide for adding records, checking totals, filtering and editing or deleting a transaction.')
-    story.append(picture('live-guide.png', width, 5.4 * inch))
-    story.append(p('The guide on the live dashboard.', caption))
+    story.append(picture('guide.jpg', width, 5.4 * inch))
+    story.append(p('The current guide with sample data.', caption))
 
 if (evidence / 'dark-appearance.png').exists():
     next_page()
