@@ -17,6 +17,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
   const [message, setMessage] = useState('');
+  const [showGuide, setShowGuide] = useState(false);
   const refresh = useCallback(async () => {
     setLoading(true); setError('');
     try {
@@ -54,7 +55,10 @@ export default function App() {
       <div className="content">
         <section className="page-heading" id="overview"><div><div className="eyebrow"><span className="dot"/> FINANCE DASHBOARD</div>
           <h1>Personal Expense Tracker</h1><p>Keep track of your income, expenses, and spending in one place.</p></div>
-          <button className="primary" onClick={() => setEditor({})}><Icon name="plus" size={19}/> Add transaction</button></section>
+          <div className="heading-actions">
+            <button className="secondary" onClick={() => setShowGuide(true)}><span className="help-mark" aria-hidden="true">?</span> How to use</button>
+            <button className="primary" onClick={() => setEditor({})}><Icon name="plus" size={19}/> Add transaction</button>
+          </div></section>
         {error && <div className="notice error" role="alert">{error} <button onClick={refresh}>Try again</button></div>}
         {message && <div className="notice" role="status">{message}</div>}
         <SummaryCards summary={summary}/>
@@ -64,6 +68,19 @@ export default function App() {
         <footer>Personal Expense Tracker <span>·</span> Personal finance workspace</footer>
       </div>
     </main>
+    {showGuide && <Modal title="How to use the tracker" onClose={() => setShowGuide(false)}>
+      <div className="guide-content">
+        <div className="dialog-heading"><div><div className="eyebrow">QUICK GUIDE</div><h2>How to use the tracker</h2></div>
+          <button className="icon-button" onClick={() => setShowGuide(false)} aria-label="Close guide"><Icon name="close"/></button></div>
+        <ol className="guide-steps">
+          <li><strong>Add a transaction</strong><span>Enter a title, amount and date. Choose a category and select Income or Expense, then save.</span></li>
+          <li><strong>Check your totals</strong><span>The three cards show income, expenses and your balance automatically.</span></li>
+          <li><strong>Find a transaction</strong><span>Go to Transactions and choose a category from the filter.</span></li>
+          <li><strong>Edit or delete</strong><span>Use the pencil to edit a row or the bin to delete it. You will be asked to confirm deletion.</span></li>
+        </ol>
+        <div className="dialog-actions"><button className="primary" onClick={() => setShowGuide(false)}>Got it</button></div>
+      </div>
+    </Modal>}
     {editor && <RecordForm record={editor.id ? editor : null} onClose={() => !busy && setEditor(null)} onSave={save} busy={busy}/>}
     {deleting && <Modal title="Delete transaction" onClose={() => !busy && setDeleting(null)}>
       <div className="confirm-content"><h2>Delete transaction?</h2><p>“{deleting.title}” will be permanently removed.</p>

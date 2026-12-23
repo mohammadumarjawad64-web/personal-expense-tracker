@@ -90,6 +90,14 @@ main { min-width: 0; flex: 1; }
 .today { border: 1px solid #ffffff35; background: #ffffff16; border-radius: 9px; padding: 8px 11px; gap: 7px; }
 .content { padding: 35px 38px 18px; max-width: 1550px; margin: 0 auto; }
 .page-heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 27px; scroll-margin-top: 15px; }
+.heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.help-mark { display: grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 12px; line-height: 1; }
+.guide-content { padding: 24px; }
+.guide-steps { margin: 0; padding-left: 23px; display: grid; gap: 15px; color: var(--green); }
+.guide-steps li { padding-left: 4px; }
+.guide-steps strong, .guide-steps span { display: block; }
+.guide-steps strong { color: var(--ink); font-size: 15px; }
+.guide-steps span { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 3px; }
 .eyebrow { color: var(--green); font-weight: 750; letter-spacing: 1.7px; font-size: 10px; display: flex; align-items: center; gap: 8px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #5b9979; }
 h1 { font-size: clamp(28px, 3vw, 42px); line-height: 1.13; letter-spacing: -1.9px; font-weight: 720; margin: 8px 0; color: var(--ink); }
