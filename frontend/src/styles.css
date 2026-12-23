@@ -177,6 +177,28 @@ td { color: var(--muted); }
 .empty p { font-size: 13px; color: var(--muted); }
 .empty .secondary { margin-top: 4px; padding: 7px 12px; font-size: 12px; }
 .table-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 11px 21px; }
+.monthly-report { margin-top: 19px; scroll-margin-top: 15px; }
+.report-heading, .report-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.report-heading h2 { margin: 5px 0 3px; }
+.report-heading p, .report-message { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.report-controls { align-items: flex-end; }
+.month-control { display: grid; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.month-control input { border: 1px solid #cfdcd2; border-radius: 9px; padding: 9px 10px; background: white; color: var(--ink); }
+.report-controls button:disabled { cursor: not-allowed; }
+.report-totals, .report-categories { display: grid; gap: 10px; margin-top: 16px; }
+.report-totals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.report-total { padding: 12px 14px; background: #f3f7f2; border-radius: 10px; min-width: 0; }
+.report-total span, .report-categories span { display: block; color: var(--muted); font-size: 12px; }
+.report-total strong { display: block; font-size: 19px; overflow-wrap: anywhere; }
+.report-total.income strong { color: #21734e; }
+.report-total.expense strong { color: #b6403e; }
+.report-category-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 18px; }
+.report-category-heading h3 { margin: 0; font-size: 14px; }
+.report-category-heading span { color: var(--muted); font-size: 12px; }
+.report-categories { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+.report-categories div { border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; min-width: 0; }
+.report-categories strong { font-size: 13px; overflow-wrap: anywhere; }
+.report-message { margin-top: 14px; }
 footer { color: #78877d; font-size: 12px; padding: 19px 1px 0; }
 footer span { padding: 0 4px; }
 .notice { margin-bottom: 14px; padding: 11px 15px; color: #245d49; background: #e3f2e5; border-radius: 10px; font-size: 14px; }
@@ -239,6 +261,11 @@ button:active:not(:disabled) { transform: scale(.97); }
   .topbar { height: 48px; }
 }
 @media (max-width: 600px) {
+  .sidebar { flex-wrap: wrap; }
+  .sidebar nav { width: 100%; justify-content: space-between; }
+  .report-totals { grid-template-columns: 1fr; }
+  .report-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-controls { width: 100%; }
   .brand small, .nav-item svg, .breadcrumb span { display: none; }
   .brand strong { font-size: 13px; }
   .content { padding: 22px 14px 15px; }

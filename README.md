@@ -94,6 +94,12 @@ Categories are Food, Travel, Bills and Other. Type is Income or Expense. Amount 
 
 This exam dashboard uses one shared collection. Use sample records for the public demo.
 
+## Monthly reports and CSV
+
+Choose **Reports** in the dashboard navigation to review a month. The report shows income, expenses, balance and spending by category for the selected month. Select **Export CSV** to download that month's transactions. Months with no transactions cannot be exported.
+
+The report uses the transactions already loaded from the API. The CSV includes the title, amount in PKR, category, date and type.
+
 ## Submission
 
 Export the completed Word report as `034_Muhammad_Umar_Final.pdf`. ZIP the project without `node_modules`, `venv`, `.env`, `dist` or local data. Add your real section, chosen option and live links to the report.

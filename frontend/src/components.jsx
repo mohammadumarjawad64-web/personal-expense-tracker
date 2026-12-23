@@ -16,7 +16,7 @@ export function Sidebar({ section, onNavigate }) {
     <div className="brand"><span className="brand-mark"><Icon name="wallet" size={25}/></span><div><strong>Expense Tracker</strong><small>Personal finance</small></div></div>
     <div className="nav-label">WORKSPACE</div>
     <nav aria-label="Main navigation">
-      {[['overview', 'grid', 'Overview'], ['transactions', 'list', 'Transactions']].map(([key, icon, label]) =>
+      {[['overview', 'grid', 'Overview'], ['transactions', 'list', 'Transactions'], ['reports', 'chart', 'Reports']].map(([key, icon, label]) =>
         <button key={key} className={'nav-item ' + (section === key ? 'active' : '')} onClick={() => onNavigate(key)}><Icon name={icon}/>{label}</button>)}
     </nav>
     <div className="sidebar-bottom"><span className="workspace-icon"><Icon name="user"/></span><div><strong>Personal workspace</strong><small>Finance dashboard</small></div></div>

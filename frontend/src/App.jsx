@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { expenseApi } from './api';
 import { Icon } from './Icons';
 import { Sidebar, SummaryCards, Insights, TransactionList, RecordForm, Modal } from './components';
+import MonthlyReport from './MonthlyReport';
 
 const initialSummary = { income: 0, expense: 0, balance: 0, byCategory: { Food: 0, Travel: 0, Bills: 0, Other: 0 } };
 
@@ -50,7 +51,7 @@ export default function App() {
   return <div className="shell">
     <Sidebar section={section} onNavigate={navigate}/>
     <main>
-      <header className="topbar"><div className="breadcrumb"><Icon name="grid" size={17}/><span>Workspace</span><Icon name="chevron" size={15}/><strong>{section === 'overview' ? 'Overview' : 'Transactions'}</strong></div>
+      <header className="topbar"><div className="breadcrumb"><Icon name="grid" size={17}/><span>Workspace</span><Icon name="chevron" size={15}/><strong>{{ overview: 'Overview', transactions: 'Transactions', reports: 'Reports' }[section]}</strong></div>
         <div className="today"><Icon name="calendar" size={17}/>{new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</div></header>
       <div className="content">
         <section className="page-heading" id="overview"><div><div className="eyebrow"><span className="dot"/> FINANCE DASHBOARD</div>
@@ -65,6 +66,7 @@ export default function App() {
         <Insights summary={summary} onFilter={category => { setFilter(category); navigate('transactions'); }}/>
         <TransactionList records={records} filter={filter} onFilter={setFilter} onEdit={setEditor}
           onDelete={record => { setDeleteError(''); setDeleting(record); }} onAdd={() => setEditor({})} loading={loading}/>
+        <MonthlyReport records={records} loading={loading} error={error}/>
         <footer>Personal Expense Tracker <span>·</span> Personal finance workspace</footer>
       </div>
     </main>
@@ -77,6 +79,7 @@ export default function App() {
           <li><strong>Check your totals</strong><span>The three cards show income, expenses and your balance automatically.</span></li>
           <li><strong>Find a transaction</strong><span>Go to Transactions and choose a category from the filter.</span></li>
           <li><strong>Edit or delete</strong><span>Use the pencil to edit a row or the bin to delete it. You will be asked to confirm deletion.</span></li>
+          <li><strong>Review a month</strong><span>Open Reports, choose a month and select Export CSV to download its transactions.</span></li>
         </ol>
         <div className="dialog-actions"><button className="primary" onClick={() => setShowGuide(false)}>Got it</button></div>
       </div>
