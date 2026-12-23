@@ -99,6 +99,13 @@ if (evidence / 'live-guide.png').exists():
     story.append(picture('live-guide.png', width, 5.4 * inch))
     story.append(p('The guide on the live dashboard.', caption))
 
+if (evidence / 'dark-appearance.png').exists():
+    next_page()
+    section('Appearance and motion', 'Use the sun or moon button to switch themes. Open Appearance to choose an accent and pause background motion.')
+    story.append(picture('dark-appearance.png', width, 4.5 * inch))
+    story.append(p('Dark Ocean appearance settings on the live dashboard.', caption))
+    story.append(p('Theme and accent preferences are saved in the current browser. Reduced-motion preferences disable decorative animations.'))
+
 if (evidence / 'live-monthly-controls.png').exists():
     next_page()
     section('Monthly reports and CSV', 'Open Reports and choose a month to see its income, expenses, balance and spending by category. Export CSV downloads the selected month as a spreadsheet-friendly file.')
