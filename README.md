@@ -9,7 +9,7 @@ A simple dashboard for recording income and expenses. Add, edit and delete trans
 | Dashboard | React and Vite |
 | API | Node.js and Express |
 | Cloud database | MongoDB Atlas |
-| Hosting | Vercel for the dashboard, Render for the API |
+| Hosting | Vercel for the dashboard and API |
 
 ## Project folders
 
@@ -85,11 +85,11 @@ Categories are Food, Travel, Bills and Other. Type is Income or Expense. Amount 
 
 ## Deploy
 
-1. Create an Atlas database and obtain its connection string. Use the Atlas dashboard to allow connections from your hosting service.
-2. Push this repository to your GitHub account. In Render, create a Web Service from the repository. Use `npm ci` as the build command and `npm start` as the start command. Set `NODE_ENV=production`, `MONGODB_URI` and `FRONTEND_URL` in Render. Render supplies `PORT`. The included `render.yaml` provides these settings for a Blueprint deployment.
-3. In Vercel, import the repository and set the root directory to `frontend`. Select Vite, build with `npm run build` and use `dist` as the output directory. Set `VITE_API_URL` to the Render service URL before building.
-4. Set Render's `FRONTEND_URL` to the final Vercel URL and redeploy. Open the Vercel URL and try adding, editing and deleting a sample record. Check that it persists after an API restart.
-5. Record the live app, API and GitHub URLs in the Word report. Add genuine screenshots from your own deployment, Atlas, Postman, VS Code and GitHub before exporting the final PDF.
+1. Obtain your Atlas connection string from the account owner.
+2. Create a Vercel project with `backend` as its root. Set `MONGODB_URI` in the production environment and deploy.
+3. Create a second Vercel project with `frontend` as its root. Select Vite and set `VITE_API_URL` to the API project URL before deploying.
+4. Open the dashboard and try adding, editing and deleting a sample record. Check that records persist after an API restart.
+5. Record the live app, API and GitHub URLs in the submission report. The project includes a PDF builder in `docs/build_submission.py`.
 
 This exam dashboard uses one shared collection. Use sample records for the public demo.
 
