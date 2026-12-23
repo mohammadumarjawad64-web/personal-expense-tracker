@@ -1,0 +1,14 @@
+export const categories = ['Food', 'Travel', 'Bills', 'Other'];
+export const types = ['Income', 'Expense'];
+
+export function validateRecord(input) {
+  if (!input || typeof input !== 'object') throw new Error('A record is required.');
+  const title = typeof input.title === 'string' ? input.title.trim() : '';
+  const amount = Number(input.amount);
+  const { category, date, type } = input;
+  if (!title || title.length > 100) throw new Error('Enter a title of up to 100 characters.');
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 100000000 || Math.round(amount * 100) !== amount * 100) throw new Error('Enter a positive amount with up to two decimal places.');
+  if (!categories.includes(category) || !types.includes(type)) throw new Error('Select a valid category and type.');
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) throw new Error('Enter a valid date.');
+  return { title, amount, category, date, type };
+}
