@@ -16,8 +16,7 @@ export function summarize(records) {
   };
 }
 
-export function createApp(store, frontendUrl) {
-  const app = express();
+export function createApp(store, frontendUrl, app = express()) {
   app.use(cors({ origin: frontendUrl ? frontendUrl.split(',').map(url => url.trim()) : '*' }));
   app.use(express.json());
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));

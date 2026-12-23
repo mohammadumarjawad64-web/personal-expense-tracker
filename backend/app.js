@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import express from 'express';
 import { createApp } from './routes.js';
 import { createStore } from './store.js';
 
@@ -21,4 +22,4 @@ const store = {
   async remove(id) { return (await getStore()).remove(id); }
 };
 
-export default createApp(store);
+export default createApp(store, undefined, express());
