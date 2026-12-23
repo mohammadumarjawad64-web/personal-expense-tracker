@@ -87,6 +87,12 @@ story.append(picture('dashboard.jpg', width, 5.9 * inch))
 story.append(p('Dashboard with sample transactions in the local test environment.', caption))
 story.append(p('Each record contains a title, amount, category, date and type. Categories are Food, Travel, Bills and Other. Types are Income and Expense. Amounts are displayed in PKR.'))
 
+if (evidence / 'live-dashboard.png').exists():
+    next_page()
+    section('Live dashboard verification', 'A test expense was added through the deployed dashboard. It remained visible after the page was refreshed.')
+    story.append(picture('live-dashboard.png', width, 5.4 * inch))
+    story.append(p('Live dashboard after refresh.', caption))
+
 next_page()
 section('Adding records and validation', 'The entry form collects transaction details. Invalid values are rejected so the user can correct them before saving.')
 pair([('add.jpg','Add transaction form'), ('validation.jpg','Validation feedback')])
