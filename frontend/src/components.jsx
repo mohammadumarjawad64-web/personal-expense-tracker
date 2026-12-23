@@ -29,7 +29,7 @@ export function SummaryCards({ summary }) {
       ['Total Income', summary.income, 'down', 'income', 'All income records'],
       ['Total Expense', summary.expense, 'up', 'expense', 'All expense records'],
       ['Balance', summary.balance, 'wallet', 'balance', 'Income minus expenses']
-    ].map(([label, value, icon, style, caption]) => <article className={'metric ' + (style === 'balance' ? 'balance-card' : '')} key={label}>
+    ].map(([label, value, icon, style, caption]) => <article className={'metric metric-' + style} key={label}>
       <span className={'metric-icon ' + style}><Icon name={icon} size={23}/></span>
       <div className="metric-label">{label}</div><strong>{money(value)}</strong><small>{caption}</small>
     </article>)}

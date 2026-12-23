@@ -33,7 +33,9 @@ docs/
 
 ## Run locally
 
-Install Node.js 20 or newer. Open a terminal in the project folder and run
+Install Node.js 20 or newer. On Windows, double-click `Start-Tracker.cmd` in the project folder. It installs the packages if needed, starts both parts of the app and opens the dashboard in your browser. Keep the terminal window open while using the dashboard.
+
+You can also open a terminal in the project folder and run
 
 ```sh
 npm install
@@ -41,6 +43,8 @@ npm run dev
 ```
 
 Open http://localhost:5173. The API runs at http://localhost:3000. Without a MongoDB connection, development mode saves records in a local `data/records.json` file. This file is excluded from Git.
+
+Opening `frontend/index.html` directly cannot start React or the API. Use the launcher or the localhost address above.
 
 To use Atlas locally, copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` to your Atlas connection string. Restart the API after editing the file. Keep the actual file on your own computer.
 
