@@ -82,8 +82,8 @@ export function TransactionList({ records, filter, onFilter, onEdit, onDelete, o
         <td>{record.category}</td><td>{displayDate(record.date)}</td>
         <td><span className={'badge ' + record.type.toLowerCase()}>{record.type}</span></td>
         <td className="amount">{money(record.amount)}</td>
-        <td><div className="row-actions"><button className="icon-button" onClick={() => onEdit(record)} aria-label={'Edit ' + record.title}><Icon name="edit" size={17}/></button>
-          <button className="icon-button delete-button" onClick={() => onDelete(record)} aria-label={'Delete ' + record.title}><Icon name="trash" size={17}/></button></div></td>
+        <td><div className="row-actions"><button className="icon-button" onClick={() => onEdit(record)} title="Edit transaction" aria-label={'Edit ' + record.title}><Icon name="edit" size={17}/></button>
+          <button className="icon-button delete-button" onClick={() => onDelete(record)} title="Delete transaction" aria-label={'Delete ' + record.title}><Icon name="trash" size={17}/></button></div></td>
       </tr>)}</tbody>
     </table></div> : <div className="empty"><span className="empty-icon"><Icon name="receipt" size={25}/></span>
       <strong>{filter ? 'No matching transactions' : 'No transactions yet'}</strong>

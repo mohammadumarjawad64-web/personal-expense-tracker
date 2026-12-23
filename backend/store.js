@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { MongoClient } from 'mongodb';
 
 export async function createStore({ uri, file = new URL('../data/records.json', import.meta.url) } = {}) {
@@ -28,7 +29,7 @@ export async function createStore({ uri, file = new URL('../data/records.json', 
   catch (error) { if (error.code !== 'ENOENT') throw error; records = []; }
   let queue = Promise.resolve();
   const save = () => {
-    const target = file instanceof URL ? (awaitPath(file)) : file;
+    const target = file instanceof URL ? fileURLToPath(file) : file;
     const snapshot = JSON.stringify(records, null, 2);
     const operation = queue.then(async () => {
       await mkdir(dirname(target), { recursive: true });
@@ -63,5 +64,3 @@ export async function createStore({ uri, file = new URL('../data/records.json', 
   };
 }
 
-import { fileURLToPath } from 'node:url';
-function awaitPath(url) { return fileURLToPath(url); }

@@ -10,7 +10,9 @@ async function request(path, options = {}) {
   } catch {
     throw new Error('Cannot connect to the API. Please try again.');
   }
-  const data = await response.json();
+  let data;
+  try { data = await response.json(); }
+  catch { throw new Error('The API returned an unexpected response. Please try again.'); }
   if (!response.ok) throw new Error(data.message || 'Something went wrong. Please try again.');
   return data;
 }
