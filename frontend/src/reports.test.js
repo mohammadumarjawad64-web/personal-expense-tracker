@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { currentMonth, monthlyReport, reportCsv } from './reports.js';
+import { currentMonth, downloadReport, monthlyReport, reportCsv } from './reports.js';
 
 const records = [
   { title: 'Salary', amount: 100.10, category: 'Other', date: '2026-12-01', type: 'Income' },
@@ -32,4 +32,30 @@ test('CSV includes headings, decimal amounts and escaped text', () => {
   assert.ok(csv.includes('"Lunch, ""special""","20.20","Food","2026-12-23","Expense"'));
   assert.ok(csv.endsWith('\r\n'));
   assert.ok(reportCsv([{ ...records[1], title: 'Line one\nLine two' }]).includes('"Line one\nLine two"'));
+});
+
+test('download uses the selected month as the filename and a CSV blob', async () => {
+  const oldDocument = globalThis.document;
+  const oldCreate = URL.createObjectURL;
+  const oldRevoke = URL.revokeObjectURL;
+  const oldTimeout = globalThis.setTimeout;
+  let blob, clicked = false, removed = false;
+  const link = { click() { clicked = true; }, remove() { removed = true; } };
+  try {
+    globalThis.document = { createElement: () => link, body: { appendChild() {} } };
+    URL.createObjectURL = value => { blob = value; return 'blob:report-test'; };
+    URL.revokeObjectURL = () => {};
+    globalThis.setTimeout = callback => { callback(); return 0; };
+    downloadReport([records[1]], '2026-12');
+    assert.equal(link.download, 'expense-report-2026-12.csv');
+    assert.equal(link.href, 'blob:report-test');
+    assert.ok(clicked && removed);
+    assert.equal(blob.type, 'text/csv;charset=utf-8');
+    assert.ok((await blob.text()).includes('"Lunch, ""special"""'));
+  } finally {
+    globalThis.document = oldDocument;
+    URL.createObjectURL = oldCreate;
+    URL.revokeObjectURL = oldRevoke;
+    globalThis.setTimeout = oldTimeout;
+  }
 });
