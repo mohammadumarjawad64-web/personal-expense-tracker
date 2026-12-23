@@ -94,6 +94,12 @@ Categories are Food, Travel, Bills and Other. Type is Income or Expense. Amount 
 
 This exam dashboard uses one shared collection. Use sample records for the public demo.
 
+## Appearance and motion
+
+Use the sun or moon in the header to switch between light and dark themes. The palette button opens Mint, Ocean and Plum accents and a background motion control. Preferences are saved in the current browser.
+
+The background uses subtle time-of-day washes and scroll-linked color where supported. Theme changes use a circular reveal when the browser supports it and a short surface transition otherwise. Reduced-motion preferences disable decorative movement and theme animation.
+
 ## Monthly reports and CSV
 
 Choose **Reports** in the dashboard navigation to review a month. The report shows income, expenses, balance and spending by category for the selected month. Select **Export CSV** to download that month's transactions. Months with no transactions cannot be exported.

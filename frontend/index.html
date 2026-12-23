@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('expense-tracker-appearance'));
+      if (saved?.theme === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (['mint', 'ocean', 'plum'].includes(saved?.accent)) document.documentElement.dataset.accent = saved.accent;
+    } catch {}
+  </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#173f37" />

@@ -5,6 +5,9 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import App from './App';
+import { applyAppearance, readAppearance } from './appearance';
 import './styles.css';
+import './appearance.css';
 
+applyAppearance(readAppearance());
 createRoot(document.getElementById('root')).render(<App />);
